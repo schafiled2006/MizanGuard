@@ -1,0 +1,40 @@
+{"id":"q01","query":"سقف مرخصی استحقاقی سالانه در بخشنامه ۱۴۰۴ چند روز است؟","expected_doc_id":"circular_hr_leave_1404","expected_page":1,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q02","query":"سقف مرخصي استحقاقي سال ١٤٠٤ چند روز است؟","expected_doc_id":"circular_hr_leave_1404","expected_page":1,"groups":["AllEmployees"],"category":"arabic_variant"}
+{"id":"q03","query":"چند روز مرخصی استفاده‌نشده به سال بعد منتقل می‌شود؟","expected_doc_id":"circular_hr_leave_1404","expected_page":1,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q04","query":"حداکثر دوركاري هفتگي براي همكاران رسمي چقدر است؟","expected_doc_id":"circular_hr_leave_1404","expected_page":1,"groups":["AllEmployees"],"category":"arabic_variant"}
+{"id":"q05","query":"درخواست دورکاری چند ساعت قبل باید در پرتال ثبت شود؟","expected_doc_id":"circular_hr_leave_1404","expected_page":1,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q06","query":"برای سابقه بیش از ۵ سال، جدول سقف دورکاری و مرخصی چقدر است؟","expected_doc_id":"circular_hr_leave_1404","expected_page":2,"groups":["AllEmployees"],"category":"table_lookup"}
+{"id":"q07","query":"مرخصی اضطراری با حقوق چند روز در سال مجاز است؟","expected_doc_id":"circular_hr_leave_1404","expected_page":2,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q08","query":"طبق آيين‌نامه ١٤٠١ سقف مرخصي استحقاقي چند روز است؟","expected_doc_id":"circular_hr_leave_1404","expected_page":1,"groups":["AllEmployees"],"category":"superseded_trap","is_superseded_trap":true}
+{"id":"q09","query":"بر اساس بخشنامه ۱۴۰۱ حداکثر دورکاری چند روز در هفته است؟","expected_doc_id":"circular_hr_leave_1404","expected_page":1,"groups":["AllEmployees"],"category":"superseded_trap","is_superseded_trap":true}
+{"id":"q10","query":"سابقه ۲ تا ۵ سال چند روز انتقال مرخصی به سال بعد دارد؟","expected_doc_id":"circular_hr_leave_1404","expected_page":2,"groups":["AllEmployees"],"category":"table_lookup"}
+{"id":"q11","query":"ساعت کاری رسمی سازمان از شنبه تا چهارشنبه چه ساعتی است؟","expected_doc_id":"policy_public_onboarding","expected_page":1,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q12","query":"ساعات شناوري ورود همكاران جديد چه بازه‌اي دارد؟","expected_doc_id":"policy_public_onboarding","expected_page":1,"groups":["AllEmployees"],"category":"arabic_variant"}
+{"id":"q13","query":"آیا پنج‌شنبه‌ها در سازمان تعطیل است؟","expected_doc_id":"policy_public_onboarding","expected_page":1,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q14","query":"در روز اول همکاری چه تجهیزاتی توسط پشتیبانی فنی تحویل داده می‌شود؟","expected_doc_id":"policy_public_onboarding","expected_page":1,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q15","query":"مدت دوره آزمایشی و نقش راهنمای فنی منتور چیست؟","expected_doc_id":"policy_public_onboarding","expected_page":2,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q16","query":"چگونه برای دسترسی VPN سازمانی درخواست ثبت کنم؟","expected_doc_id":"policy_public_onboarding","expected_page":2,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q17","query":"حداقل طول رمز عبور حساب‌های سازمانی چند کاراکتر است؟","expected_doc_id":"policy_it_security","expected_page":1,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q18","query":"آيا استفاده از احراز هويت چندعاملي MFA اجباري است؟","expected_doc_id":"policy_it_security","expected_page":1,"groups":["AllEmployees"],"category":"arabic_variant"}
+{"id":"q19","query":"توکن‌های تازه‌سازی Refresh Token چگونه نگهداری می‌شوند؟","expected_doc_id":"policy_it_security","expected_page":1,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q20","query":"استفاده مجدد از توکن منقضی‌شده چه نتیجه‌ای دارد؟","expected_doc_id":"policy_it_security","expected_page":1,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q21","query":"قانون ارسال کد ملی و شماره شبا به سرویس‌های هوش مصنوعی خارجی چیست؟","expected_doc_id":"policy_it_security","expected_page":2,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q22","query":"حادثه امنیتی حداکثر ظرف چند ساعت باید به SecOps گزارش شود؟","expected_doc_id":"policy_it_security","expected_page":2,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q23","query":"حداکثر سقف وام مرابحه مدیران ارشد در سال ۱۴۰۴ چقدر است؟","expected_doc_id":"confidential_exec_bonus","expected_page":1,"groups":["AllEmployees","Executive"],"category":"rbac_executive"}
+{"id":"q24","query":"دوره بازپرداخت وام بدون كارمزد مديران چند ماهه است؟","expected_doc_id":"confidential_exec_bonus","expected_page":1,"groups":["AllEmployees","Finance"],"category":"arabic_variant"}
+{"id":"q25","query":"ضریب پاداش عملکرد سالانه مدیران ارشد چند برابر حقوق پایه است؟","expected_doc_id":"confidential_exec_bonus","expected_page":1,"groups":["AllEmployees","Executive"],"category":"rbac_executive"}
+{"id":"q26","query":"پاداش مدیران ارشد پس از تصویب چه نهادی پرداخت می‌شود؟","expected_doc_id":"confidential_exec_bonus","expected_page":1,"groups":["AllEmployees","Finance"],"category":"rbac_executive"}
+{"id":"q27","query":"بازه حقوق پایه کارشناس ارشد در جدول رده‌های حقوقی چقدر است؟","expected_doc_id":"confidential_hr_salary_bands","expected_page":1,"groups":["AllEmployees","HR"],"category":"table_lookup"}
+{"id":"q28","query":"ضريب ارزيابي عالي براي مدير مياني در جدول حقوقي چقدر است؟","expected_doc_id":"confidential_hr_salary_bands","expected_page":1,"groups":["AllEmployees","HR"],"category":"arabic_variant"}
+{"id":"q29","query":"بازه حقوق پایه کارآموز سال ۱۴۰۴ چقدر تعیین شده است؟","expected_doc_id":"confidential_hr_salary_bands","expected_page":1,"groups":["AllEmployees","Executive"],"category":"table_lookup"}
+{"id":"q30","query":"افشای جدول رده‌های حقوقی بدون مجوز چه معاونتی ممنوع است؟","expected_doc_id":"confidential_hr_salary_bands","expected_page":1,"groups":["AllEmployees","HR"],"category":"rbac_hr"}
+{"id":"q31","query":"مرجع تایید کننده برای خرید بین ۱۰ تا ۱۰۰ میلیون تومان کیست؟","expected_doc_id":"policy_finance_procurement","expected_page":1,"groups":["AllEmployees","Finance"],"category":"table_lookup"}
+{"id":"q32","query":"برای خرید بیش از ۱۰۰ میلیون تومان چه فرآیندی لازم است؟","expected_doc_id":"policy_finance_procurement","expected_page":1,"groups":["AllEmployees","Finance"],"category":"table_lookup"}
+{"id":"q33","query":"خرید تا ۱۰ میلیون تومان حداقل چند استعلام قیمت نیاز دارد؟","expected_doc_id":"policy_finance_procurement","expected_page":1,"groups":["AllEmployees","Finance"],"category":"table_lookup"}
+{"id":"q34","query":"فاكتورهاي رسمي تنخواه‌گردان ظرف چند روز كاري بايد تحويل داده شوند؟","expected_doc_id":"policy_finance_procurement","expected_page":1,"groups":["AllEmployees","Finance"],"category":"arabic_variant"}
+{"id":"q35","query":"پرداخت تنخواه‌گردان از چه طریقی انجام می‌شود؟","expected_doc_id":"policy_finance_procurement","expected_page":1,"groups":["AllEmployees","Finance"],"category":"exact_persian"}
+{"id":"q36","query":"دورکاری هیبریدی در سال ۱۴۰۴ نسبت به ۱۴۰۱ چه تغییری کرده؟","expected_doc_id":"circular_hr_leave_1404","expected_page":1,"groups":["AllEmployees"],"category":"superseded_trap","is_superseded_trap":true}
+{"id":"q37","query":"سقف انتقال مرخصی برای کارمند با بیش از ۵ سال سابقه چقدر است؟","expected_doc_id":"circular_hr_leave_1404","expected_page":2,"groups":["AllEmployees"],"category":"table_lookup"}
+{"id":"q38","query":"آیین‌نامه ۱۴۰۴ جایگزین کدام نسخه قدیمی شده است؟","expected_doc_id":"circular_hr_leave_1404","expected_page":1,"groups":["AllEmployees"],"category":"exact_persian"}
+{"id":"q39","query":"توکن های تازه سازی با چه الگوریتمی هش می شوند؟","expected_doc_id":"policy_it_security","expected_page":1,"groups":["AllEmployees"],"category":"no_zwnj"}
+{"id":"q40","query":"سقف مرخصی استحقاقی در بخشنامه ۱۴۰۴ برای کمتر از ۲ سال سابقه چقدر است؟","expected_doc_id":"circular_hr_leave_1404","expected_page":2,"groups":["AllEmployees"],"category":"table_lookup"}
