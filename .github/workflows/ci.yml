@@ -1,0 +1,37 @@
+name: MizanGuard CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet restore MizanGuard.sln
+      - run: dotnet build MizanGuard.sln --no-restore -c Release
+      - run: dotnet test MizanGuard.sln --no-build -c Release --verbosity normal
+
+  python-rag-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r src/RagEngine/requirements.txt
+      - run: python -m pytest src/RagEngine/tests -v
+      - run: python eval/run_rag_eval.py
+      - run: python eval/run_guardrail_eval.py
+
+  docker-compose-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet

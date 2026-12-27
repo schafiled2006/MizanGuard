@@ -1,0 +1,120 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:-MizanGuard!2026}"
+    ports:
+      - "1433:1433"
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "${MSSQL_SA_PASSWORD:-MizanGuard!2026}", "-C", "-Q", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: mizanguard_docs
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-MizanGuard!2026}"
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  audit-service:
+    build:
+      context: .
+      dockerfile: src/Services/Audit/Audit.API/Dockerfile
+    environment:
+      AuditProvider: MongoDb
+      ConnectionStrings__MongoDb: mongodb://mongo:27017
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "5103:5103"
+
+  rag-engine:
+    build:
+      context: .
+      dockerfile: src/RagEngine/Dockerfile
+    environment:
+      AUDIT_SERVICE_URL: http://audit-service:5103
+      LLM_PROVIDER: extractive
+    depends_on:
+      - audit-service
+    ports:
+      - "5200:5200"
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: src/Services/Auth/Auth.API/Dockerfile
+    environment:
+      DatabaseProvider: SqlServer
+      MIZANGUARD_DEMO_MODE: "${MIZANGUARD_DEMO_MODE:-true}"
+      ConnectionStrings__AuthDb: "Server=sqlserver;Database=MizanGuardAuth;User Id=sa;Password=${MSSQL_SA_PASSWORD:-MizanGuard!2026};TrustServerCertificate=True;"
+      Services__AuditUrl: http://audit-service:5103
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      audit-service:
+        condition: service_started
+    ports:
+      - "5101:5101"
+
+  document-service:
+    build:
+      context: .
+      dockerfile: src/Services/Documents/Documents.API/Dockerfile
+    environment:
+      DatabaseProvider: PostgreSQL
+      ConnectionStrings__DocumentsDb: "Host=postgres;Database=mizanguard_docs;Username=postgres;Password=${POSTGRES_PASSWORD:-MizanGuard!2026}"
+      Services__RagUrl: http://rag-engine:5200
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rag-engine:
+        condition: service_started
+    ports:
+      - "5102:5102"
+
+  gateway:
+    build:
+      context: .
+      dockerfile: src/ApiGateways/YarpApiGateway/Dockerfile
+    environment:
+      MIZANGUARD_DEMO_MODE: "${MIZANGUARD_DEMO_MODE:-true}"
+      ReverseProxy__Clusters__auth-cluster__Destinations__d1__Address: http://auth-service:5101
+      ReverseProxy__Clusters__docs-cluster__Destinations__d1__Address: http://document-service:5102
+      ReverseProxy__Clusters__audit-cluster__Destinations__d1__Address: http://audit-service:5103
+      ReverseProxy__Clusters__rag-cluster__Destinations__d1__Address: http://rag-engine:5200
+    depends_on:
+      - auth-service
+      - document-service
+      - audit-service
+      - rag-engine
+    ports:
+      - "5000:5000"
+
+  # Optional local on-prem LLM profile: docker compose --profile ollama up
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
