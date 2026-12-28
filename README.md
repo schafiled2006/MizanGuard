@@ -2,6 +2,7 @@
 
 > **میزان‌گارد:** گیت‌وی امنیتی LLM و موتور RAG سازمانی فارسی با کنترل دسترسی در سطح سند (Pre-Filtered RBAC)، کشف نفوذ غیرمستقیم در PDF، سانسور PII بومی ایران با Checksum واقعی، نسخه‌بندی بخشنامه‌ها و ۲ بنچمارک قابل‌تکرار — قابل اجرا با **هزینه صفر دلار (`$0`)** و بدون نیاز به API Key پولی.
 
+[![MizanGuard CI](https://github.com/schafiled2006/MizanGuard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/schafiled2006/MizanGuard/actions/workflows/ci.yml)
 ![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4)
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB)
 ![YARP](https://img.shields.io/badge/Gateway-YARP-0078D4)
