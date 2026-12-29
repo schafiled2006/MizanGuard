@@ -235,13 +235,15 @@ textarea:focus, input:focus, select:focus {
 .alert-success { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #a7f3d0; }
 
 .answer-box {
-  white-space: pre-wrap;
   background: #0d1526;
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 14px;
   margin-bottom: 12px;
+  line-height: 1.9;
 }
+.answer-table { margin: 10px 0; }
+.answer-table table { min-width: 420px; }
 
 .citation-card {
   background: rgba(56, 189, 248, 0.06);
