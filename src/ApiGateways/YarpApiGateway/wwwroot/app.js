@@ -12,6 +12,51 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+const splitTableRow = (line) =>
+  line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((cell) => cell.trim());
+
+const isTableSeparator = (line) =>
+  /^\|?[\s:|-]+\|?$/.test(line.trim()) && line.includes("-") && line.includes("|");
+
+// Renders an answer, converting markdown tables to HTML tables.
+// Every cell and text line goes through esc(), so answer content
+// can never inject raw HTML into the page.
+function renderAnswer(answer) {
+  const lines = String(answer ?? "").split(/\r?\n/);
+  let html = "";
+  let i = 0;
+  while (i < lines.length) {
+    const isTableStart =
+      lines[i].includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1]);
+    if (!isTableStart) {
+      html += `${esc(lines[i])}<br/>`;
+      i += 1;
+      continue;
+    }
+    const header = splitTableRow(lines[i]);
+    i += 2; // skip header and separator rows
+    const rows = [];
+    while (i < lines.length && lines[i].includes("|") && lines[i].trim()) {
+      rows.push(splitTableRow(lines[i]));
+      i += 1;
+    }
+    html += `<div class="table-wrap answer-table"><table><thead><tr>${header
+      .map((cell) => `<th>${esc(cell)}</th>`)
+      .join("")}</tr></thead><tbody>${rows
+      .map(
+        (row) =>
+          `<tr>${header.map((_, c) => `<td>${esc(row[c] ?? "")}</td>`).join("")}</tr>`
+      )
+      .join("")}</tbody></table></div>`;
+  }
+  return html.replace(/(<br\/>)+$/, "");
+}
+
 async function apiFetch(path, options = {}) {
   const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
   if (state.accessToken) headers["Authorization"] = `Bearer ${state.accessToken}`;
@@ -157,7 +202,7 @@ async function handleRagSubmit(e) {
     const tags = d.piiFindings.map((f) => `<code>${esc(f.entity_type)} (${esc(f.note)})</code>`).join(" ");
     html += `<div class="alert-banner alert-warn">🛡 اطلاعات حساس قبل از پردازش سانسور شد: ${tags}<br/><small>متن پاک‌سازی‌شده: ${esc(d.sanitizedQuery)}</small></div>`;
   }
-  html += `<div class="answer-box">${esc(d.answer)}</div>`;
+  html += `<div class="answer-box">${renderAnswer(d.answer)}</div>`;
   if (d.citations.length) {
     html += `<div><strong>منابع و استنادات مجاز (${d.authorizedCandidates}/${d.totalChunks} قطعه مجاز):</strong></div>`;
     for (const c of d.citations) {
