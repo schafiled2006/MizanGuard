@@ -2,6 +2,7 @@ using Documents.Application.Commands;
 using Documents.Infrastructure;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
 using MizanGuard.Observability;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,8 +23,27 @@ builder.Services.AddScoped<IDocumentsDbContext>(sp => sp.GetRequiredService<Docu
 builder.Services.AddHttpClient<IRagIngestionClient, RagIngestionHttpClient>();
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<UploadDocumentCommand>());
 
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "MizanGuard DocumentService API",
+        Version = "v1",
+        Description = "Document listing, registration, PDF upload and deprecation. " +
+                      "Identity arrives from the gateway as X-Ad-Groups and X-User-Roles headers; " +
+                      "write endpoints require the Admin, SecOps, HRSpecialist or FinanceManager role."
+    });
+    // Service-to-service endpoints are not part of the public API surface.
+    options.DocInclusionPredicate((_, api) =>
+        !(api.RelativePath?.StartsWith("internal/", StringComparison.OrdinalIgnoreCase) ?? false));
+});
+
 var app = builder.Build();
 app.UseMizanGuardCorrelation();
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "MizanGuard DocumentService API v1"));
 
 using (var scope = app.Services.CreateScope())
 {
