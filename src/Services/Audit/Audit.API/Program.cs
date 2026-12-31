@@ -1,4 +1,5 @@
 using Audit.API;
+using Microsoft.OpenApi.Models;
 using MizanGuard.Observability;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,8 +16,26 @@ else
     builder.Services.AddSingleton<IAuditRepository>(_ => new JsonFileAuditRepository(path));
 }
 
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "MizanGuard AuditService API",
+        Version = "v1",
+        Description = "Audit summary and event listing. Identity arrives from the gateway as the " +
+                      "X-User-Roles header; the event list requires the Admin or SecOps role."
+    });
+    // Service-to-service endpoints are not part of the public API surface.
+    options.DocInclusionPredicate((_, api) =>
+        !(api.RelativePath?.StartsWith("internal/", StringComparison.OrdinalIgnoreCase) ?? false));
+});
+
 var app = builder.Build();
 app.UseMizanGuardCorrelation();
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "MizanGuard AuditService API v1"));
 
 app.MapGet("/health", () => Results.Ok(new
 {

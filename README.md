@@ -120,6 +120,17 @@ docker compose --profile ollama up --build
 | مدیر مالی و اجرایی | `finance@mizanguard.local` | `Demo@12345` | `AllEmployees`, `Finance`, `Executive` |
 | ادمین امنیت (SecOps) | `admin@mizanguard.local` | `Admin@12345` | All groups |
 
+### API Documentation (Swagger / OpenAPI)
+Each .NET service serves Swagger UI at `/swagger` and its OpenAPI document at `/swagger/v1/swagger.json` (host ports below are the Docker Compose mappings):
+
+| Service | Swagger UI |
+| :--- | :--- |
+| AuthService | `http://localhost:5101/swagger` |
+| DocumentService | `http://localhost:5102/swagger` |
+| AuditService | `http://localhost:5103/swagger` |
+
+Service-to-service endpoints under `/internal/*` are intentionally excluded from the published documents. In AuthService, log in via `POST /api/auth/login` and paste the returned access token into Swagger UI's **Authorize** dialog to call protected endpoints.
+
 ---
 
 ## Running Tests & Benchmarks
