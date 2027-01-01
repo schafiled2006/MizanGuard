@@ -262,7 +262,11 @@
         <div class="card mb-16">
           <div class="card-header">
             <h2>جریان زنده رویدادهای Audit (تغییرناپذیر)</h2>
-            <button id="refreshAuditBtn" class="btn secondary">بروزرسانی</button>
+            <div class="inline-controls">
+              <button id="exportAuditCsvBtn" class="btn secondary" disabled>دانلود CSV</button>
+              <button id="exportAuditJsonBtn" class="btn secondary" disabled>دانلود JSON</button>
+              <button id="refreshAuditBtn" class="btn secondary">بروزرسانی</button>
+            </div>
           </div>
           <p class="muted" id="auditAccessHint">مشاهده کامل لاگ Audit نیازمند نقش Admin/SecOps است.</p>
           <div class="table-wrap">

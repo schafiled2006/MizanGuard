@@ -36,6 +36,7 @@ public interface IAuditRepository
 {
     Task AppendAsync(AuditEvent evt, CancellationToken ct);
     Task<IReadOnlyList<AuditEvent>> ListAsync(string? eventType, int limit, CancellationToken ct);
+    Task<IReadOnlyList<AuditEvent>> ExportAsync(string? eventType, int limit, CancellationToken ct);
     Task<AuditSummary> GetSummaryAsync(CancellationToken ct);
 }
 
@@ -97,13 +98,19 @@ public sealed class JsonFileAuditRepository : IAuditRepository
         }
     }
 
-    public async Task<IReadOnlyList<AuditEvent>> ListAsync(string? eventType, int limit, CancellationToken ct)
+    public Task<IReadOnlyList<AuditEvent>> ListAsync(string? eventType, int limit, CancellationToken ct) =>
+        QueryAsync(eventType, Math.Clamp(limit, 1, 200), ct);
+
+    public Task<IReadOnlyList<AuditEvent>> ExportAsync(string? eventType, int limit, CancellationToken ct) =>
+        QueryAsync(eventType, Math.Clamp(limit, 1, AuditExport.MaxExportEvents), ct);
+
+    private async Task<IReadOnlyList<AuditEvent>> QueryAsync(string? eventType, int limit, CancellationToken ct)
     {
         var all = await ReadAllAsync(ct);
         IEnumerable<AuditEvent> query = all;
         if (!string.IsNullOrWhiteSpace(eventType))
             query = query.Where(e => e.EventType.Equals(eventType, StringComparison.OrdinalIgnoreCase));
-        return query.OrderByDescending(e => e.TimestampUtc).Take(Math.Clamp(limit, 1, 200)).ToList();
+        return query.OrderByDescending(e => e.TimestampUtc).Take(limit).ToList();
     }
 
     public async Task<AuditSummary> GetSummaryAsync(CancellationToken ct)
@@ -144,7 +151,13 @@ public sealed class MongoAuditRepository : IAuditRepository
         return _collection.InsertOneAsync(evt, cancellationToken: ct);
     }
 
-    public async Task<IReadOnlyList<AuditEvent>> ListAsync(string? eventType, int limit, CancellationToken ct)
+    public Task<IReadOnlyList<AuditEvent>> ListAsync(string? eventType, int limit, CancellationToken ct) =>
+        QueryAsync(eventType, Math.Clamp(limit, 1, 200), ct);
+
+    public Task<IReadOnlyList<AuditEvent>> ExportAsync(string? eventType, int limit, CancellationToken ct) =>
+        QueryAsync(eventType, Math.Clamp(limit, 1, AuditExport.MaxExportEvents), ct);
+
+    private async Task<IReadOnlyList<AuditEvent>> QueryAsync(string? eventType, int limit, CancellationToken ct)
     {
         var filter = string.IsNullOrWhiteSpace(eventType)
             ? Builders<AuditEvent>.Filter.Empty
@@ -152,7 +165,7 @@ public sealed class MongoAuditRepository : IAuditRepository
 
         return await _collection.Find(filter)
             .SortByDescending(e => e.TimestampUtc)
-            .Limit(Math.Clamp(limit, 1, 200))
+            .Limit(limit)
             .ToListAsync(ct);
     }
 
