@@ -34,7 +34,7 @@ public sealed class AuditExportTests
         Assert.Contains("SecOps;Auditors", csv);
         // Details JSON contains a comma, quotes and a newline, so the whole
         // cell must be quoted with inner quotes doubled.
-        Assert.Contains("\"{\"\"reason\"\":\"\"injection, \\\"\"quoted\\\"\"\\nsecond line\"\"}\"", csv);
+        Assert.Contains("\"{\"\"reason\"\":\"\"injection, \\u0022quoted\\u0022\\nsecond line\"\"}\"", csv);
         Assert.Contains(",0.96,0.4,", csv);
     }
 
