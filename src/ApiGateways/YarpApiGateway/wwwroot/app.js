@@ -418,6 +418,8 @@ async function loadAudit() {
   const hint = document.getElementById("auditAccessHint");
   const roles = state.user?.roles || [];
   const isAuditor = roles.some((r) => r === "Admin" || r === "SecOps");
+  document.getElementById("exportAuditCsvBtn").disabled = !isAuditor;
+  document.getElementById("exportAuditJsonBtn").disabled = !isAuditor;
   if (!isAuditor) {
     hint.textContent = "برای مشاهده جزئیات کامل لاگ Audit، نقش ادمین امنیت (SecOps) را انتخاب کنید.";
     tbody.innerHTML = `<tr><td colspan="7" class="empty-cell">این جدول محدود به نقش Admin/SecOps است (کنترل دسترسی فعال).</td></tr>`;
@@ -449,6 +451,31 @@ async function loadAudit() {
     .join("");
 }
 
+// The access token lives only in page memory, so a plain <a href> download
+// would arrive without the Authorization header and get a 403. Fetch the
+// export with the header and save the response body as a Blob instead.
+async function downloadAuditExport(format) {
+  const hint = document.getElementById("auditAccessHint");
+  const headers = {};
+  if (state.accessToken) headers["Authorization"] = `Bearer ${state.accessToken}`;
+  const res = await fetch(`/api/audit/export.${format}`, { headers });
+  if (!res.ok) {
+    hint.textContent = `دانلود خروجی Audit ناموفق بود (${res.status}).`;
+    return;
+  }
+  const blob = await res.blob();
+  const disposition = res.headers.get("Content-Disposition") || "";
+  const match = disposition.match(/filename="?([^";]+)"?/);
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = match ? match[1] : `audit-export.${format}`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initTabs();
   initRolePills();
@@ -461,6 +488,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("replayTokenBtn").addEventListener("click", handleReplayToken);
   document.getElementById("refreshDocsBtn").addEventListener("click", loadDocs);
   document.getElementById("refreshAuditBtn").addEventListener("click", loadAudit);
+  document.getElementById("exportAuditCsvBtn").addEventListener("click", () => downloadAuditExport("csv"));
+  document.getElementById("exportAuditJsonBtn").addEventListener("click", () => downloadAuditExport("json"));
   checkHealth();
   setInterval(checkHealth, 8000);
   // Auto-login as Intern for immediate 60-second demo!
